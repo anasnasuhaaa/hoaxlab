@@ -40,7 +40,9 @@ test("playback, rewind, switching and pause on refresh", async ({ page }) => {
   await button(page, "Reset ke Model Awal").click();
   await expect(page.locator(".vertex")).toHaveCount(31);
 });
-test("expanded tree keeps only reset, play/pause and speed", async ({ page }) => {
+test("expanded tree places reset, play/pause and speed beside zoom", async ({
+  page,
+}) => {
   await start(page);
   await page.clock.install();
   await button(page, "Perluas pohon").click();
@@ -49,7 +51,20 @@ test("expanded tree keeps only reset, play/pause and speed", async ({ page }) =>
   const moment = page.locator(".moment");
   await expect(playback.getByRole("button")).toHaveCount(2);
   await expect(playback.getByRole("slider")).toHaveCount(0);
-  await expect(speed).toBeInViewport();
+  for (const viewport of [
+    { width: 1280, height: 720 },
+    { width: 640, height: 360 },
+    { width: 360, height: 800 },
+  ]) {
+    await page.setViewportSize(viewport);
+    const zoom = button(page, "Perkecil");
+    await expect(page.locator(".tools .playback")).toBeInViewport({ ratio: 1 });
+    await expect(button(page, "Tutup layar penuh")).toBeInViewport({ ratio: 1 });
+    const speedBox = await speed.boundingBox();
+    const zoomBox = await zoom.boundingBox();
+    expect(speedBox!.y).toBeCloseTo(zoomBox!.y, 0);
+    expect(speedBox!.x + speedBox!.width).toBeLessThan(zoomBox!.x);
+  }
   await speed.selectOption("2");
   await button(page, "Putar").click();
   await page.clock.fastForward(750);
@@ -60,6 +75,7 @@ test("expanded tree keeps only reset, play/pause and speed", async ({ page }) =>
   await button(page, "Ulangi Simulasi").click();
   await expect(moment).toContainText("08.00");
   await button(page, "Tutup layar penuh").click();
+  await expect(page.locator(".tools .playback")).toHaveCount(0);
   await expect(speed).toHaveValue("2");
   await expect(button(page, "Generasi berikutnya")).toBeVisible();
 });

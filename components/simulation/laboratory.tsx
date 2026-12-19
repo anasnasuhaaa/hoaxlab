@@ -10,7 +10,7 @@ import { Disclosure, Header } from "@/components/frame";
 import { modes } from "@/lib/simulation/session";
 import { Growth, Sensitivity, Validation } from "../charts/analysis";
 import { Tree } from "./tree";
-import { Playback, Settings, Stats, WalkControls } from "./controls";
+import { Settings, Stats, WalkControls } from "./controls";
 import { PresentationBar } from "./presentation";
 import { useLab } from "./use-lab";
 
@@ -51,13 +51,10 @@ export default function Laboratory({
         )}
         <div className={"workspace " + (presenting && !walking ? "solo" : "")}>
           {tree ? (
-            <section className="board">
-              <Tree
-                key={[state.params.b, state.params.n, presenting].join("-")}
-                lab={lab}
-              />
-              <Playback lab={lab} />
-            </section>
+            <Tree
+              key={[state.params.b, state.params.n, presenting].join("-")}
+              lab={lab}
+            />
           ) : state.mode === modes[2] ? (
             <Sensitivity key={state.params.b} model={model} />
           ) : (

@@ -16,6 +16,7 @@ import {
   total,
   type Vertex,
 } from "@/lib/simulation/model";
+import { Playback } from "./controls";
 import type { Lab } from "./use-lab";
 
 type View = { scale: number; x: number; y: number };
@@ -232,7 +233,7 @@ export function Tree({ lab }: { lab: Lab }) {
       </g>
     );
   }
-  return (
+  const graph = (
     <div
       className={`graph ${large ? "expanded" : ""} ${walking ? "walking" : ""} ${lab.playing ? "running" : ""}`}
     >
@@ -256,35 +257,38 @@ export function Tree({ lab }: { lab: Lab }) {
             {model.nodes.length} → {model.reach} · ↓ {decimal(model.reduction)}%
           </strong>
         )}
-        <div className="zoom flex items-center">
-          <button
-            aria-label="Perkecil"
-            title="Perkecil"
-            onClick={() => zoom(0.72)}
-          >
-            <Minus />
-          </button>
-          <button
-            aria-label="Perbesar"
-            title="Perbesar"
-            onClick={() => zoom(1.4)}
-          >
-            <Plus />
-          </button>
-          <button
-            aria-label="Paskan pohon"
-            title="Paskan pohon dan atur ulang tampilan"
-            onClick={() => move(fit)}
-          >
-            <Focus />
-          </button>
-          <button
-            aria-label={large ? "Tutup layar penuh" : "Perluas pohon"}
-            title={large ? "Tutup" : "Perluas pohon"}
-            onClick={() => expand(!large)}
-          >
-            {large ? <Minimize /> : <Maximize />}
-          </button>
+        <div className="tree-actions flex items-center">
+          {large && <Playback lab={lab} />}
+          <div className="zoom flex items-center">
+            <button
+              aria-label="Perkecil"
+              title="Perkecil"
+              onClick={() => zoom(0.72)}
+            >
+              <Minus />
+            </button>
+            <button
+              aria-label="Perbesar"
+              title="Perbesar"
+              onClick={() => zoom(1.4)}
+            >
+              <Plus />
+            </button>
+            <button
+              aria-label="Paskan pohon"
+              title="Paskan pohon dan atur ulang tampilan"
+              onClick={() => move(fit)}
+            >
+              <Focus />
+            </button>
+            <button
+              aria-label={large ? "Tutup layar penuh" : "Perluas pohon"}
+              title={large ? "Tutup" : "Perluas pohon"}
+              onClick={() => expand(!large)}
+            >
+              {large ? <Minimize /> : <Maximize />}
+            </button>
+          </div>
         </div>
       </div>
       <div ref={box} className="plot">
@@ -450,6 +454,12 @@ export function Tree({ lab }: { lab: Lab }) {
       )}
       {selected && <Inspector lab={lab} node={model.nodes[selected - 1]} />}
     </div>
+  );
+  return (
+    <section className="board">
+      {graph}
+      {!large && <Playback lab={lab} />}
+    </section>
   );
 }
 

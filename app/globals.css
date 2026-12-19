@@ -243,23 +243,11 @@ h3 {
   flex-direction: column;
   border-radius: 19px 19px 0 0;
 }
-.board:has(.graph.expanded) {
+.graph.expanded {
   position: fixed;
   inset: 0;
   z-index: 5;
-  border: 0;
   border-radius: 0;
-}
-.graph.expanded {
-  border-radius: 0;
-}
-.expanded + .playback {
-  justify-content: center;
-  height: auto;
-  padding-block: 8px;
-}
-.expanded + .playback :is(.skip, .timeline) {
-  display: none;
 }
 body:has(.expanded),
 body:has(dialog[open]) {
@@ -282,16 +270,44 @@ body:has(dialog[open]) {
   background: #83a2c8;
   margin: 0 6px;
 }
-.zoom {
+.tree-actions {
+  gap: 12px;
+}
+.zoom,
+.tree-actions .playback {
   gap: 5px;
 }
+.tree-actions .playback {
+  height: auto;
+  padding: 0;
+  border: 0;
+  flex-wrap: nowrap;
+}
+.tree-actions .playback :is(.skip, .timeline) {
+  display: none;
+}
+.tree-actions .playback > button,
+.tree-actions .speed select,
 .zoom button {
   border-radius: 9px;
   background: #224e82;
-  width: 35px;
   height: 34px;
   border: 1px solid #7291b6;
 }
+.tree-actions .playback > button,
+.zoom button {
+  width: 35px;
+}
+.tree-actions .playback .play {
+  color: var(--navy);
+  background: var(--yellow);
+  border-color: var(--yellow);
+}
+.tree-actions .speed svg {
+  top: 50%;
+  transform: translateY(-50%);
+}
+.tree-actions .playback > button:hover:enabled:not(.play),
 .zoom button:hover {
   background: var(--blue);
 }
@@ -1217,14 +1233,24 @@ figure a {
   .moment svg {
     width: 16px;
   }
-  .zoom {
+  .tree-actions {
+    gap: 8px;
+  }
+  .zoom,
+  .tree-actions .playback {
     gap: 3px;
   }
+  .tree-actions .playback > button,
   .zoom button {
     width: 32px;
     height: 33px;
   }
-  .zoom svg {
+  .tree-actions .speed select {
+    height: 33px;
+    padding: 0 23px 0 8px;
+    font-size: 14px;
+  }
+  .tree-actions svg {
     width: 17px;
   }
   .plot {
@@ -1483,11 +1509,14 @@ figure a {
   }
 }
 @media (max-width: 700px) {
-  .graph .effect {
+  .graph:not(.expanded) .effect {
     order: 3;
     flex-basis: 100%;
     text-align: center;
     margin-top: 9px;
+  }
+  .expanded .effect {
+    font-size: 13px;
   }
   .plot svg {
     touch-action: pan-y;
@@ -1505,6 +1534,12 @@ figure a {
   }
   .tips label {
     grid-column: 2;
+  }
+}
+@media (max-width: 520px) {
+  .expanded .tree-actions {
+    width: 100%;
+    justify-content: space-between;
   }
 }
 @media (max-height: 520px) {
