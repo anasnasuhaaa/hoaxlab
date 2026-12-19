@@ -243,11 +243,23 @@ h3 {
   flex-direction: column;
   border-radius: 19px 19px 0 0;
 }
-.graph.expanded {
+.board:has(.graph.expanded) {
   position: fixed;
   inset: 0;
   z-index: 5;
+  border: 0;
   border-radius: 0;
+}
+.graph.expanded {
+  border-radius: 0;
+}
+.expanded + .playback {
+  justify-content: center;
+  height: auto;
+  padding-block: 8px;
+}
+.expanded + .playback :is(.skip, .timeline) {
+  display: none;
 }
 body:has(.expanded),
 body:has(dialog[open]) {
@@ -1497,7 +1509,7 @@ figure a {
 }
 @media (max-height: 520px) {
   .expanded .plot {
-    min-height: 180px;
+    min-height: 0;
   }
   .expanded .tools {
     padding: 4px 10px;

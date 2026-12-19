@@ -128,6 +128,7 @@ export function Playback({ lab }: { lab: Lab }) {
         <RotateCcw />
       </button>
       <button
+        className="skip"
         aria-label={unit + " sebelumnya"}
         title={unit + " sebelumnya"}
         disabled={!position}
@@ -144,6 +145,7 @@ export function Playback({ lab }: { lab: Lab }) {
         {playing ? <Pause fill="currentColor" /> : <Play fill="currentColor" />}
       </button>
       <button
+        className="skip"
         aria-label={unit + " berikutnya"}
         title={unit + " berikutnya"}
         disabled={position === limit}

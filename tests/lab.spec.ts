@@ -40,6 +40,29 @@ test("playback, rewind, switching and pause on refresh", async ({ page }) => {
   await button(page, "Reset ke Model Awal").click();
   await expect(page.locator(".vertex")).toHaveCount(31);
 });
+test("expanded tree keeps only reset, play/pause and speed", async ({ page }) => {
+  await start(page);
+  await page.clock.install();
+  await button(page, "Perluas pohon").click();
+  const playback = page.locator(".playback");
+  const speed = playback.getByRole("combobox", { name: "Kecepatan animasi" });
+  const moment = page.locator(".moment");
+  await expect(playback.getByRole("button")).toHaveCount(2);
+  await expect(playback.getByRole("slider")).toHaveCount(0);
+  await expect(speed).toBeInViewport();
+  await speed.selectOption("2");
+  await button(page, "Putar").click();
+  await page.clock.fastForward(750);
+  await expect(moment).toContainText("08.30");
+  await button(page, "Jeda").click();
+  await page.clock.fastForward(1000);
+  await expect(moment).toContainText("08.30");
+  await button(page, "Ulangi Simulasi").click();
+  await expect(moment).toContainText("08.00");
+  await button(page, "Tutup layar penuh").click();
+  await expect(speed).toHaveValue("2");
+  await expect(button(page, "Generasi berikutnya")).toBeVisible();
+});
 test("custom intervention, traversal, sensitivity, validation", async ({
   page,
 }) => {
