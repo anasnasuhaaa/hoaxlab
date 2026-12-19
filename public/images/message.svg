@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 416 160" fill="none">
+<defs>
+ <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2.2" fill="#88ceef"/></pattern>
+ <path id="star" d="M0-12Q2-2 11 0Q2 2 0 12Q-2 2-11 0Q-2-2 0-12Z" fill="#ffcb37" stroke="#102e58" stroke-width="2.4"/>
+</defs>
+<path d="M113 120q-13-40 33-39Q151 38 203 52C232-4 332 10 347 70q48-5 49 40l-5 11Z" fill="#c5ecfc"/>
+<path d="M111 121q-13-40 33-39Q151 38 203 52C232-4 332 10 347 70q48-5 49 40l-5 11Z" fill="url(#dots)"/>
+<path d="M80 134q-6-19 17-18 5-23 34-18 12-28 37-24 30-40 82 1 41-4 49 16 38-28 58 8 36-14 43 18 16-3 16 17Z" fill="#e4f6ff"/>
+<g stroke="#102e58" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 103C66 145 105 86 70 83c-38-4 3 71 94 7" stroke-dasharray="5 7" stroke-width="2.7"/>
+<g transform="rotate(-9 133 65)" stroke-width="3.6"><path fill="#fff" d="M78 43l112-2-55 60-11-30Z"/><path fill="#69c9ee" d="M124 71l66-30-81 21-3 24 18-15"/><path fill="#1769be" d="M106 86l18-15 5 12Z"/></g>
+<g transform="rotate(12 261 81)" stroke-width="4">
+<rect x="226" y="15" width="81" height="132" rx="13" fill="#1977dc"/>
+<rect x="220" y="12" width="81" height="132" rx="13" fill="#103263"/>
+<rect x="226" y="18" width="69" height="118" rx="8" fill="#fbfff9" stroke="none"/>
+<path d="M242 17h37l-3 6q-1 2-5 2h-21q-4 0-5-2Z" fill="#102e58" stroke="none"/>
+<path d="M239 101h43m-43 10h30" stroke="#2987dd" stroke-width="5"/>
+<path d="M251 130h18" stroke-width="3"/>
+</g>
+<g transform="rotate(-8 222 80)" stroke-width="3.5">
+<path d="M195 51h54q10 0 10 10v30q0 9-10 9h-29l-17 12 2-12h-10q-10 0-10-9V61q0-10 10-10Z" fill="#ef9323" transform="translate(2 4)"/>
+<path d="M195 51h54q10 0 10 10v30q0 9-10 9h-29l-17 12 2-12h-10q-10 0-10-9V61q0-10 10-10Z" fill="#ffce39"/>
+<path d="M222 63v14" stroke-width="7"/><circle cx="222" cy="88" r="3.7" fill="#102e58" stroke="none"/>
+</g>
+<g transform="rotate(9 329 74)" stroke-width="3.5">
+<path d="M307 53h41q10 0 10 10v19q0 10-10 10h-3l2 10-16-10h-24q-10 0-10-10V63q0-10 10-10Z" fill="#176dd4"/>
+<path d="M312 73h.1m14.9 0h.1m14.9 0h.1" stroke="#fff" stroke-width="7"/>
+</g>
+<path d="M193 23l-4-9m14 10 2-13m7 18 8-9M365 52l10-10m-6 21 14-4" stroke-width="3"/>
+<use href="#star" x="62" y="47"/><use href="#star" x="166" y="121"/><use href="#star" x="374" y="114"/><use href="#star" x="335" y="26"/>
+</g></svg>
